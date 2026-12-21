@@ -313,8 +313,8 @@ persistent-workspaces = ["1", "2", "3"]
 # apps open on the focused workspace. Finder, System Settings, and Zen carry
 # their pins on the layout rules above.
 #   WS 1: Obsidian, Todoist
-#   WS 2: Zen, Ghostty, Finder, Zoom, Moonlight
-#   WS 3: Focusrite Control, Camo Studio, System Settings
+#   WS 2: Zen, Finder, Zoom, Moonlight
+#   WS 3: Ghostty, Claude, Focusrite Control, Camo Studio, System Settings
 # ============================================================================
 [[on-window-detected]]
     if.app-id = 'md.obsidian'
@@ -326,7 +326,11 @@ persistent-workspaces = ["1", "2", "3"]
 
 [[on-window-detected]]
     if.app-id = 'com.mitchellh.ghostty'
-    run = 'move-node-to-workspace 2'
+    run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+    if.app-id = 'com.anthropic.claudefordesktop'
+    run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
     if.app-id = 'us.zoom.xos'
